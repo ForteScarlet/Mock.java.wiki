@@ -4,8 +4,8 @@ I will introduce Mock.set and Mock.get.<br>
 
 # Mock.set
 ## Mapping
-In `Mock.js`, for the mapping of fields, the Json format is used. In Java, I specified the use of the `Map<String, Object>` type for field mapping.<br>
-在`Mock.js`中, 对于字段的映射，使用的是Json格式。而在Java中，我规定使用`Map<String, Object>`类型作为字段映射。
+In `Mock.js`, for the mapping of fields, the Json format is used. In Java, I decided to use the `Map <String, Object>` type for the field mapping.<br>
+在`Mock.js`中, 对于字段的映射，使用的是Json格式。而在Java中，我决定使用`Map<String, Object>`类型作为字段映射。
 
 So, first create a `Map<String, Object>`.<br>
 首先创建一个`Map<String, Object>`对象。

@@ -1,6 +1,6 @@
 ## Welcome to the Mock.java wiki! <br> 欢迎来到wiki!
 
-<p>i will show you how to user Mock.java to create some fake javabean.<br>
+<p>I will show you how to use Mock.java to create some fake javabean.<br>
 我将会稍微讲讲如何使用Mock.java去创建一些假数据。
 <p>
 <p>By the way, my English is poor, most of the language comes from Google Translate.<br>

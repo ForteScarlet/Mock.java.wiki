@@ -1,5 +1,9 @@
 # How to register a mockObject | 如何注册一个MockObject实例
+I will introduce Mock.set and Mock.get.<br>
+我会介绍Mock.set和Mock.get。
 
+# Mock.set
+## Mapping
 In `Mock.js`, for the mapping of fields, the Json format is used. In Java, I specified the use of the `Map<String, Object>` type for field mapping.<br>
 在`Mock.js`中, 对于字段的映射，使用的是Json格式。而在Java中，我规定使用`Map<String, Object>`类型作为字段映射。
 
@@ -89,8 +93,8 @@ key参数说完了，来讲讲value中的参数。value的类型是个Object类�
 
 ### - key parameter only field name | key参数只有字段名称
 
-When the type of value is:
-当value的类型是：
+When the type of value is:<br>
+当value参数的数据类型为：
 > **Next page will explain what is @function.<br> 下一页将会说明什么是@函数。**
 - #### **String :** 
 If there are one or more @functions, parse the @function and take the value. (If there are multiple @functions, it will try to add js to the value of @function); if there is no @function or the @function cannot be found, it will be treated as a normal string. <br> 如果存在一个或多个@函数，解析@函数并取值。（如果有多个@函数则会尝试对@函数的取值进行js加法处理）；如果不存在@函数或找不到标记的@函数，则将其会视为普通字符串。
@@ -145,7 +149,8 @@ Map<String, Object> map = new HashMap<>();
 ```
 
 ### - The key parameter has field names and IPP | key参数有字段名称和整数位参数
-When the type of value is:
+When the type of value is: <br>
+当value参数的数据类型为：
 - #### **String :**
 Same as when the key parameter has only the field name. <br>
 与key参数只有字段名称的时候一样。<br><br>
@@ -205,4 +210,111 @@ map.put("list|2-6" , "@title"); => @function: title's value , maybe: 'sgmesgmesg
 map.put("age|10-40" , 2);       => between 10 and 40, maybe: 34
 ```
 
+### - The key parameter has field names, IPP, FPP | key参数有字段名称、整数位参数、和小数位参数。
+> It is the complete field and interval parameters. <br> 就是完整的字段与区间参数。
+
+When the type of value is: <br>
+当value参数的数据类型为：
+
+- #### **String :**
+Same as `The key parameter has field names and IPP`. FPP will be ignored.<br>
+与上述仅有整数的情况下相同。小数位参数会被忽略。
+
+- #### **Number :**
+If the field type is integer, FPP will be ignored. Same as `The key parameter has field names and IPP`.<br>
+如果字段类型为整数，则会无视小数部分区间参数，与整数区间参数时的情况相同
+If the field type is double, Will generate a random decimal based on the interval parameter. <br>
+如果字段类型为小数，则会根据区间参数生成一个随机小数。
+```java
+   // money为一个Double类型的字段，此映射等同于使用了@doubles(2,4,2,4)函数
+   // money's type is double, same as "@doubles(2,4,2,4)"
+   map.put("money|2-4.2-4" , 0); // => Before the decimal point: between 2 and 4, After the decimal point: length between 2 and 4. so, maybe: 2.123 , 3.2, 4.1234
+   // money为一个Double类型的字段，此映射等同于使用了@doubles(2,4,2)函数
+   // money's type is double, same as "@doubles(2,4,2)"
+   map.put("money|2-4.2" , 0);   // => Before the decimal point: between 2 and 4, After the decimal point: length is 2. so, maybe: 2.12 , 3.22, 4.67
+```
+- #### **array or list :**
+Same as `The key parameter has field names and IPP`. FPP will be ignored.<br>
+与上述仅有整数的情况下相同。小数位参数会被忽略。
+
+- #### **Map :**
+Same as `The key parameter has field names and IPP`. FPP will be ignored.<br>
+与上述仅有整数的情况下相同。小数位参数会被忽略。
+
+- #### **other :**
+Same as `The key parameter has field names and IPP`. FPP will be ignored.<br>
+与上述仅有整数的情况下相同。小数位参数会被忽略。
+
+## Register mapping
+like this:
+```java
+// 映射表 map for mapping
+Map<String, Object> map = new HashMap<>();
+// Add a field mapping : age between 10 and 40
+// 添加一个映射，年龄在10-40之间。
+map.put("age|10-40" , 0);
+// 记录类的映射
+//方式1、使用javaBean封装
+//Way 1、use javabean 
+Mock.set(User.class , map);
+//Way 2、use a mapping name. 
+Mock.set("userMap", map);
+```
+
+# Mock.get
+Let's talk about how to use Mock.get.<br>
+来讲讲怎么使用Mock.get。
+
+```java
+//Way 1: if you set mock mapping by javabean type: Mock.set(Class, Map),  then you also need to use javabean type to get.
+//Way 1: 如果是使用的javaBean记录的，使用javaBean获取
+MockObject<User> mockObject = Mock.get(User.class);
+
+//Way 1: if you set mock mapping by mapping name: Mock.set(String, Map),  then you also need to use mapping name to get
+//Way 1: 或者你之前是使用map记录的，使用记录时保存的映射名获取
+// ※ MockMapObject 对象实现了MockObject接口
+// ※ MockMapObject extends MockObject<Map>
+MockMapObject mockMapObject = Mock.get("userMap");
+```
+
+Then, get value by `MockObject`.<br>
+接下来，通过`MockObject`获取你想得到的结果。
+
+
+```java
+// 获取一个结果，并使用Optional类进行封装。
+Optional<T> get();
+```
+
+```java   
+// 获取一个结果
+T getOne();
+```
+
+```java
+// 获取指定数量的多个结果，返回List集合
+List<T> getList(int num);
+```
+
+```java
+// 获取指定数量的多个结果，并根据给定规则进行转化，返回List集合
+List<R> getList(int num , Function<T, R> mapper);
+```
+
+```java
+// 获取指定数量的多个结果，返回Set集合
+Set<T> getSet(int num);
+```
+
+```java
+// 获取指定数量的多个结果，并根据给定规则进行转化，返回Set集合
+Set<R> getSet(int num , Function<T, R> mapper);
+```
+
+```java
+// 获取指定数量的多个结果，并根据给定规则转化为Map集合
+Map<K,V> getMap(int num , Function<T,K> keyMapper, Function<T,V> valueMapper);
+```
+**※ *Since version 1.3, I have optimized the internal structure of the `MockObject` interface and added some parallel methods and collect methods based on Stream. You can now use Stream to perform some more flexible operations in version 1.3.*<br>
+**※ 自1.3版本之后，我优化了`MockObject`接口内部结构，并增加了一些基于Stream的parallel方法、collect方法，您现在可以在1.3版本中使用Stream来执行一些更灵活的操作了。**
 

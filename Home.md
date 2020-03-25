@@ -12,7 +12,7 @@
 ## I found a bug <br> 我找到了一个bug
 <p>You can use issue to tell me, and it is better to use Chinese or simple English.<br>
 You can also contact me through Tencent QQ and explain the intention.QQ number: 1149159218, <br>
-你可以通过issue进行bug反馈，并且尽量使用英文。<br>
+你可以通过issue进行bug反馈，并且尽量使用中文或者简单的英文。<br>
 你也可以通过腾讯QQ联系我：1149159218, 添加的时候记得说明来意。 <br>
 
 ## I want to donate to you <br> 我想要捐助你

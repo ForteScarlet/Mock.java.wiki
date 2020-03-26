@@ -1,5 +1,5 @@
-# Mapping scan | 映射扫描
-After 1.6.0, I updated the **Mapping Scan** and **Mapping Agent** functions. Thank you friends for your suggestions.<br>
+# Mapping Scan | 映射扫描
+After 1.6.0, I updated the **Mapping Scan** and **Mapping Proxy** functions. Thank you friends for your suggestions.<br>
 1.6.0版本后，我更新了**映射扫描**与**映射代理**功能。感谢提出建议的朋友。<br>
 [gitee Issue#I1CCMT](https://gitee.com/ForteScarlet/Mock.java/issues/I1CCMT)
 

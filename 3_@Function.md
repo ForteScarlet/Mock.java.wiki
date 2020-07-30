@@ -5,7 +5,7 @@ First look at an example: <br>
 Map<String, Object> map = new HashMap<>();
 map.put("name", "@cname");  // => A Chinese name, maybev: 谷梁懊.
 map.put("title1", "@title"); // => Some English capital letters, maybe: Etdnjlhger
-map.put("title2", "\"@title\".toUpperCase()"); // => Some English letters, and to upper case. maybe: HQVXUIK
+map.put("title2", "@stringUpper"); // => Some capitalized English, maybe: WGRXAXRF
 ```
 The @title and @cname appearing above are one of the @ functions.<br>
 上面出现的@title和@cname就是@函数的其中之一。
